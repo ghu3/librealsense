@@ -1062,6 +1062,7 @@ namespace librealsense
                 // Runs from a non-throwing destructor, an escaping exception would terminate the process
                 try
                 {
+                    // Restore the controls before changing the host-side preset state to reflect them.
                     // A firmware-side preset switches to Custom on the first restored control.
                     if( restore_controls )
                         advanced_mode->set_all( old_preset_values );
